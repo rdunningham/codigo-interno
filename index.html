@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Código Interno — Diagnóstico</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f0f10;
+color:white;
+font-family:serif;
+display:flex;
+justify-content:center;
+}
+
+.container{
+max-width:800px;
+padding:40px;
+width:100%;
+}
+
+h1{
+font-size:42px;
+margin-bottom:5px;
+}
+
+h2{
+margin-top:40px;
+border-bottom:1px solid #333;
+padding-bottom:8px;
+}
+
+button{
+background:#b89b5e;
+border:none;
+padding:16px 28px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:10px;
+background:#1c1c1e;
+border:1px solid #333;
+color:white;
+}
+
+.card{
+background:#151515;
+padding:30px;
+margin-top:30px;
+border:1px solid #333;
+}
+
+.hidden{
+display:none;
+}
+
+.cta{
+text-align:center;
+margin-top:60px;
+}
+
+a.cta-btn{
+background:#b89b5e;
+padding:16px 26px;
+text-decoration:none;
+color:black;
+font-weight:bold;
+margin:10px;
+display:inline-block;
+}
+
+.progress{
+margin-top:20px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="intro">
+
+<h1>Código Interno</h1>
+<p>Diagnóstico simbólico do inconsciente</p>
+
+<div class="card">
+
+<p>
+
+Você está prestes a acessar uma leitura simbólica da sua estrutura interna.
+
+Responda **sem pensar muito**.  
+A primeira imagem que surgir costuma revelar padrões inconscientes.
+
+</p>
+
+<button onclick="iniciar()">INICIAR DIAGNÓSTICO</button>
+
+</div>
+
+</div>
+
+
+<div id="quiz" class="hidden"></div>
+
+<div id="resultado" class="hidden"></div>
+
+</div>
+
+<script>
+
+const perguntas=[
+
+["sala","Imagine uma sala. Como ela é?"],
+["cubo","No centro existe um cubo. Descreva."],
+["escada","Há uma escada. Como ela é?"],
+["cavalo","Você vê um cavalo. Descreva."],
+["vaca","Existe uma vaca. Como ela parece?"],
+["cachorro","Há um cachorro. Como ele é?"],
+["carro","Você encontra um carro. Descreva."],
+["trofeu","Existe um troféu. Como ele é?"],
+["macaco","Você vê um macaco. O que ele faz?"],
+["fantasma","Um fantasma aparece. Como ele é?"],
+["goteira","Há uma goteira no teto. Como é?"],
+["reflexo","Você vê seu reflexo numa poça. Como ele parece?"]
+
+]
+
+let respostas={}
+let passo=0
+
+function iniciar(){
+
+document.getElementById("intro").classList.add("hidden")
+
+mostrarPergunta()
+
+}
+
+function mostrarPergunta(){
+
+const quiz=document.getElementById("quiz")
+
+quiz.classList.remove("hidden")
+
+const pergunta=perguntas[passo]
+
+quiz.innerHTML=`
+
+<h2>${pergunta[1]}</h2>
+
+<input id="resp">
+
+<div class="progress">
+Pergunta ${passo+1} de ${perguntas.length}
+</div>
+
+<button onclick="proximo()">Continuar</button>
+
+`
+
+}
+
+function proximo(){
+
+const pergunta=perguntas[passo]
+
+respostas[pergunta[0]]=document.getElementById("resp").value
+
+passo++
+
+if(passo<perguntas.length){
+
+mostrarPergunta()
+
+}else{
+
+gerarRelatorio()
+
+}
+
+}
+
+function gerarRelatorio(){
+
+document.getElementById("quiz").classList.add("hidden")
+
+const perfil=["Explorador","Criador","Guardião","Sábio"]
+
+const p=perfil[Math.floor(Math.random()*perfil.length)]
+
+let html=`
+
+<h1>Diagnóstico Inicial</h1>
+
+<p>Código Interno</p>
+
+<h2>Perfil simbólico identificado</h2>
+
+<h3>${p} em Transição</h3>
+
+<p>
+
+Sua estrutura simbólica revelou padrões ativos de reorganização interna.
+Os símbolos que surgiram mostram áreas específicas onde energia emocional
+está concentrada neste momento da vida.
+
+</p>
+
+<h2>Interpretação símbolo por símbolo</h2>
+
+`
+
+for(let k in respostas){
+
+html+=`<p><b>${k.toUpperCase()}</b>: ${respostas[k]}</p>`
+
+}
+
+html+=`
+
+<h2>Arquétipo predominante</h2>
+
+<p>
+
+O arquétipo do ${p} indica impulso de expansão interna e busca por novos
+territórios de consciência.
+
+</p>
+
+<div class="cta">
+
+<p>
+
+Se desejar ouvir a leitura completa da sua estrutura simbólica,
+você pode solicitar uma interpretação pessoal em áudio.
+
+</p>
+
+<a class="cta-btn"
+href="https://instagram.com/direct/t/raveldunningham"
+target="_blank">
+
+Receber leitura em áudio
+
+</a>
+
+<a class="cta-btn"
+href="https://instagram.com/raveldunningham"
+target="_blank">
+
+Enviar feedback
+
+</a>
+
+</div>
+
+`
+
+const res=document.getElementById("resultado")
+
+res.innerHTML=html
+
+res.classList.remove("hidden")
+
+}
+
+</script>
+
+</body>
+
+</html>
